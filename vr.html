@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050712">
+  <meta name="description" content="Explore the planets in the VR Space Explorer interactive 3D solar system.">
+  <title>Explore the Solar System | VR Space Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <script defer src="js/vr.js"></script>
+</head>
+<body class="experience-page">
+  <a class="experience-brand" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span> VR <strong>SPACE</strong></a>
+  <div class="scene-caption"><span class="live-dot"></span> SOLAR SYSTEM <span class="caption-divider">/</span> INTERACTIVE EXPERIENCE</div>
+  <a-scene
+    id="solar-scene"
+    embedded
+    vr-mode-ui="enabled: false"
+    renderer="colorManagement: true; physicallyCorrectLights: true"
+    background="color: #03040b"
+    loading-screen="backgroundColor: #03040b; dotsColor: #a68aff">
+    <a-entity id="space-light" light="type: ambient; color: #aab4ff; intensity: 0.42"></a-entity>
+    <a-entity light="type: point; color: #ffb34e; intensity: 3; distance: 45; decay: 2" position="0 0 0"></a-entity>
+    <a-entity id="solar-system"></a-entity>
+    <a-entity id="star-field"></a-entity>
+    <a-sky color="#03040b"></a-sky>
+    <a-entity id="camera-rig" position="0 1.6 21">
+      <a-camera id="explorer-camera" look-controls="touchEnabled: true; mouseEnabled: true" wasd-controls="acceleration: 18" fov="70" near="0.05" far="180">
+        <a-cursor
+          color="#d9cbff"
+          raycaster="objects: .clickable"
+          fuse="false"
+          material="shader: flat; opacity: 0.72"
+          geometry="primitive: ring; radiusInner: 0.008; radiusOuter: 0.013">
+        </a-cursor>
+      </a-camera>
+    </a-entity>
+  </a-scene>
+
+  <div class="experience-ui">
+    <div class="planet-card" id="planet-card" aria-live="polite">
+      <span class="card-kicker"><span class="live-dot"></span> CELESTIAL BODY</span>
+      <h1 id="planet-name">Welcome, explorer</h1>
+      <p id="planet-description">Choose a glowing planet to discover more, or simply take in the view.</p>
+      <div class="planet-distance" id="planet-distance">MOVE YOUR VIEW TO EXPLORE</div>
+    </div>
+    <div class="experience-toolbar">
+      <a class="toolbar-button" href="index.html"><span aria-hidden="true">←</span> Back to home</a>
+      <div class="toolbar-actions">
+        <button class="toolbar-button" id="reset-view" type="button"><span aria-hidden="true">⟳</span> Reset view</button>
+        <button class="toolbar-button toolbar-vr" id="enter-vr" type="button"><span aria-hidden="true">◉</span> Enter VR</button>
+      </div>
+    </div>
+    <div class="scene-help"><span class="help-mouse" aria-hidden="true">↔</span> DRAG TO LOOK <span class="help-separator">·</span> CLICK A PLANET TO LEARN</div>
+    <div class="vr-message" id="vr-message" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>
